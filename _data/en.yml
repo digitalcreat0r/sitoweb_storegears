@@ -44,7 +44,7 @@ email_thank_you: "Thank you!"
 
 # Value pillars
 value_title: "Running your Shopify store should feel lighter"
-value_desc: "Every app is designed to save time, follow Shopify's recommended security practices, so you can focus on sales, not on software."
+value_desc: "Small, focused apps for the daily jobs of running a store."
 value_pillars:
   - icon: "fa-solid fa-clock"
     keyword: "Automation"

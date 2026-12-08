@@ -44,7 +44,7 @@ email_thank_you: "Grazie!"
 
 # Pilastri di valore
 value_title: "Gestire il tuo\u00a0store\u00a0Shopify dovrebbe essere più leggero"
-value_desc: "Ogni app è progettata per farti risparmiare tempo, seguendo le pratiche di sicurezza consigliate da Shopify, così puoi concentrarti sulle vendite, non sul software."
+value_desc: "App piccole e mirate per le attività di ogni giorno del tuo negozio."
 value_pillars:
   - icon: "fa-solid fa-clock"
     keyword: "Automazione"
