@@ -51,7 +51,6 @@
 </head>
 <body class="{{ page.body_class }} {{ layout.body_class }} {% if site.maintenance_mode and page.hide_maintenance != true %}maintenance-on{% endif %}">
 
-<div class="site-chrome">
 {% if site.maintenance_mode and page.hide_maintenance != true %}
 <div class="maintenance-banner">
     <i class="fa-solid fa-wrench"></i> {{ t.maintenance_message }}
@@ -59,8 +58,6 @@
 {% endif %}
 
 {% include header.html %}
-</div>
-<div class="nav-sentinel" aria-hidden="true"></div>
 
 <div class="container">
     {{ content }}
@@ -342,17 +339,6 @@
                 revealObserver.observe(el);
             });
         }
-
-        if (document.body.classList.contains('always-light')) return;
-
-        var nav = document.querySelector('.site-nav');
-        var sentinel = document.querySelector('.nav-sentinel');
-        if (!nav || !sentinel || !('IntersectionObserver' in window)) return;
-
-        var navObserver = new IntersectionObserver(function (entries) {
-            nav.classList.toggle('is-scrolled', !entries[0].isIntersecting);
-        });
-        navObserver.observe(sentinel);
     })();
 </script>
 

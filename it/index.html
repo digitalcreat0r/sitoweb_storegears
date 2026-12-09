@@ -6,7 +6,7 @@ lang: it
 {% assign lang = page.lang | default: "en" %}
 {% assign t = site.data[lang] %}
 
-<header>
+<header class="page-hero">
     {% if t.hero_badge %}
     <div>
         <span class="dev-badge">
