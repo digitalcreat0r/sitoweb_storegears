@@ -312,8 +312,8 @@
         if (reduceMotion || !('IntersectionObserver' in window)) {
             targets.forEach(settle);
         } else {
-            document.querySelectorAll('.value-card.reveal').forEach(function (card, index) {
-                card.style.setProperty('--i', String(index));
+            document.querySelectorAll('#value-pillars .reveal').forEach(function (el, index) {
+                el.style.setProperty('--i', String(index));
             });
 
             var revealObserver = new IntersectionObserver(function (entries) {
