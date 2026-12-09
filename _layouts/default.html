@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <script>
         (function () {
+            document.documentElement.classList.add('js');
             try {
                 if (sessionStorage.getItem('langSwitchScroll') && 'scrollRestoration' in history) {
                     history.scrollRestoration = 'manual';
@@ -50,6 +51,7 @@
 </head>
 <body class="{{ page.body_class }} {{ layout.body_class }} {% if site.maintenance_mode and page.hide_maintenance != true %}maintenance-on{% endif %}">
 
+<div class="site-chrome">
 {% if site.maintenance_mode and page.hide_maintenance != true %}
 <div class="maintenance-banner">
     <i class="fa-solid fa-wrench"></i> {{ t.maintenance_message }}
@@ -57,6 +59,8 @@
 {% endif %}
 
 {% include header.html %}
+</div>
+<div class="nav-sentinel" aria-hidden="true"></div>
 
 <div class="container">
     {{ content }}
@@ -294,6 +298,62 @@
             }
         });
     });
+</script>
+
+<script>
+    (function () {
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var targets = document.querySelectorAll('.reveal');
+
+        function settle(el) {
+            el.classList.add('is-inview', 'is-settled');
+        }
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            targets.forEach(settle);
+        } else {
+            document.querySelectorAll('.value-card.reveal').forEach(function (card, index) {
+                card.style.setProperty('--i', String(index));
+            });
+
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var el = entry.target;
+                    var settled = false;
+                    function markSettled() {
+                        if (settled) return;
+                        settled = true;
+                        el.classList.add('is-settled');
+                    }
+                    var index = parseInt(el.style.getPropertyValue('--i'), 10);
+                    if (isNaN(index)) index = 0;
+                    el.classList.add('is-inview');
+                    el.addEventListener('animationend', function (event) {
+                        if (event.target !== el) return;
+                        markSettled();
+                    });
+                    window.setTimeout(markSettled, 580 + index * 70);
+                    revealObserver.unobserve(el);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+            targets.forEach(function (el) {
+                revealObserver.observe(el);
+            });
+        }
+
+        if (document.body.classList.contains('always-light')) return;
+
+        var nav = document.querySelector('.site-nav');
+        var sentinel = document.querySelector('.nav-sentinel');
+        if (!nav || !sentinel || !('IntersectionObserver' in window)) return;
+
+        var navObserver = new IntersectionObserver(function (entries) {
+            nav.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+        });
+        navObserver.observe(sentinel);
+    })();
 </script>
 
 </body>
