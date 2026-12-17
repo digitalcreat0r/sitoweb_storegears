@@ -1,0 +1,27 @@
+{% assign live_apps = site.data.apps | where: "enabled", true %}
+{% if live_apps.size > 0 %}
+<section id="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="reveal">{{ t.apps_title }}</h2>
+
+    <div class="app-grid">
+        {% for app in live_apps %}
+        {% capture policy_path %}{% if page.lang == 'it' %}/it{% endif %}/policies/privacy-policy-{{ app.slug }}.html{% endcapture %}
+        <article class="app-card reveal" style="--i: {{ forloop.index0 }}">
+            <img class="app-card-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }}" width="64" height="64" loading="lazy">
+            <h3 class="app-card-name">{{ app.name }}</h3>
+            {% assign app_desc = t.app_descriptions[app.slug] %}
+            {% if app_desc %}
+            <p class="app-card-text">{{ app_desc }}</p>
+            {% endif %}
+            <div class="app-card-actions">
+                {% assign listing = app.listing_url | strip %}
+                {% if listing.size > 0 %}
+                <a class="btn-main" href="{{ listing }}" target="_blank" rel="noopener noreferrer">{{ t.app_install }}</a>
+                {% endif %}
+                <a class="app-card-policy" href="{{ policy_path | relative_url }}">{{ t.privacy_policy }}</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

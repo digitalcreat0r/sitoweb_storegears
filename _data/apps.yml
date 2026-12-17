@@ -1,0 +1,8 @@
+# Nuova app: copia un blocco. enabled: false la nasconde.
+# listing_url vuoto nasconde il bottone Shopify finché il listing non è online.
+# slug = cartella in policies/ (privacy-policy-<slug>) e chiave in app_descriptions (en.yml e it.yml).
+- name: PigeonTweak
+  slug: pigeontweak
+  icon: /assets/images/pigeontweak_icon.jpg
+  listing_url: ""
+  enabled: true

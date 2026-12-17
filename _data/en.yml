@@ -59,6 +59,12 @@ value_pillars:
     text: "Shopify's recommended practices, reliable hosting, secure login, and regular updates. Built to keep your store data protected and your apps running smoothly."
     badge: "Trust first"
 
+# App cards
+apps_title: "Apps for your store"
+app_install: "Install on Shopify"
+app_descriptions:
+  pigeontweak: "Lets customers update the shipping address on their order themselves."
+
 # Contact
 contact_title: "Need help or have a question?"
 contact_desc: "For issues with an app, billing, or setup, write to support. For everything else, use the general inbox."

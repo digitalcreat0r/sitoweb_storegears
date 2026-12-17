@@ -59,6 +59,12 @@ value_pillars:
     text: "Linee guida consigliate da Shopify, hosting affidabile, accesso sicuro e aggiornamenti regolari. Pensato per proteggere i dati del tuo negozio e far funzionare le app senza intoppi."
     badge: "Massima fiducia"
 
+# Card delle app
+apps_title: "App per il tuo negozio"
+app_install: "Installa su Shopify"
+app_descriptions:
+  pigeontweak: "Permetti ai clienti di aggiornare da soli l'indirizzo di spedizione del loro ordine."
+
 # Contatti
 contact_title: "Serve aiuto o hai una domanda?"
 contact_desc: "Per problemi con un'app, fatturazione o configurazione scrivi al supporto. Per tutto il resto usa la casella informazioni."
