@@ -90,33 +90,53 @@
     }
 }
 
-.app-card-policy {
+.app-card-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.app-card-policy,
+.app-card-support {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     min-height: 44px;
-    padding: 8px 16px;
-    color: var(--text-muted);
+    padding: 8px 4px;
+    color: var(--link-color);
     font-weight: 600;
     font-size: 0.95rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    line-height: 1.2;
+    text-decoration: none;
     border-radius: var(--radius-sm);
+    white-space: nowrap;
 
     &:focus-visible {
-        outline: 2px solid var(--primary-color);
+        outline: 2px solid var(--link-color);
         outline-offset: 2px;
     }
 }
 
+.app-card-policy {
+    justify-content: flex-start;
+}
+
+.app-card-support {
+    justify-content: flex-end;
+    margin-left: auto;
+}
+
 @media (hover: hover) {
-    .app-card-policy:hover {
-        color: var(--primary-color);
+    .app-card-policy:hover,
+    .app-card-support:hover {
+        color: var(--link-hover);
     }
 }
 
-.app-card-policy:active {
-    color: var(--primary-hover);
+.app-card-policy:active,
+.app-card-support:active {
+    color: var(--link-hover);
 }
 
 @media (max-width: 700px) {

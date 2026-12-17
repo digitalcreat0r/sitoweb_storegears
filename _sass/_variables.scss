@@ -16,6 +16,8 @@
     --text-main: #F8FAFC;
     --text-muted: #94A3B8;
     --text-subtle: #64748B;
+    --link-color: #60A5FA;
+    --link-hover: #93C5FD;
     
     --step-bg: rgba(30, 41, 59, 0.8);
     --border-color: rgba(255, 255, 255, 0.1);
@@ -47,6 +49,8 @@ body.light-mode {
     --text-main: #1A1D1F;
     --text-muted: #5C6F84;
     --text-subtle: #8C9BAE;
+    --link-color: #2563EB;
+    --link-hover: #1D4ED8;
     
     --step-bg: #F0FDF4;
     --border-color: #E2E8F0;
@@ -73,6 +77,8 @@ body.always-light {
     --text-main: #1A1D1F;
     --text-muted: #5C6F84;
     --text-subtle: #8C9BAE;
+    --link-color: #2563EB;
+    --link-hover: #1D4ED8;
     
     --step-bg: #F0FDF4;
     --border-color: #E2E8F0;

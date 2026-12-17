@@ -18,7 +18,11 @@
                 {% if listing.size > 0 %}
                 <a class="btn-main" href="{{ listing }}" target="_blank" rel="noopener noreferrer">{{ t.app_install }}</a>
                 {% endif %}
-                <a class="app-card-policy" href="{{ policy_path | relative_url }}">{{ t.privacy_policy }}</a>
+                <div class="app-card-links">
+                    <a class="app-card-policy" href="{{ policy_path | relative_url }}">{{ t.privacy_policy }}</a>
+                    {% capture support_subject %}{{ t.email_support_subject }} - {{ app.name }}{% endcapture %}
+                    <a class="app-card-support" href="mailto:{{ site.support_email }}?subject={{ support_subject | uri_escape }}">{{ t.app_support }}</a>
+                </div>
             </div>
         </article>
         {% endfor %}

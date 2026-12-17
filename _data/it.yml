@@ -62,6 +62,7 @@ value_pillars:
 # Card delle app
 apps_title: "App per il tuo negozio"
 app_install: "Installa su Shopify"
+app_support: "Supporto"
 app_descriptions:
   pigeontweak: "Permetti ai clienti di aggiornare da soli l'indirizzo di spedizione del loro ordine."
 
