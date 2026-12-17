@@ -1,5 +1,4 @@
 {% assign live_apps = site.data.apps | where: "enabled", true %}
-{% if live_apps.size > 0 %}
 <section id="apps" aria-labelledby="apps-title">
     <h2 id="apps-title" class="reveal">{{ t.apps_title }}</h2>
 
@@ -26,6 +25,12 @@
             </div>
         </article>
         {% endfor %}
+        <article class="app-card app-card-soon reveal" style="--i: {{ live_apps.size }}">
+            <div class="app-card-soon-icon" aria-hidden="true">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <h3 class="app-card-name">{{ t.app_coming_title }}</h3>
+            <p class="app-card-text">{{ t.app_coming_text }}</p>
+        </article>
     </div>
 </section>
-{% endif %}

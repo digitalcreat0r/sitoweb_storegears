@@ -58,7 +58,8 @@ html.js .reveal.is-settled {
 }
 
 @media (hover: hover) {
-    html.js .value-card.reveal.is-settled:hover {
+    html.js .value-card.reveal.is-settled:hover,
+    html.js .app-card.reveal.is-settled:hover {
         transform: translateY(-3px);
     }
 }

@@ -63,6 +63,8 @@ value_pillars:
 apps_title: "Apps for your store"
 app_install: "Install on Shopify"
 app_support: "Support"
+app_coming_title: "New app"
+app_coming_text: "Coming soon"
 app_descriptions:
   pigeontweak: "Lets customers update the shipping address on their order themselves."
 

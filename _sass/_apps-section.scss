@@ -40,13 +40,40 @@
     box-shadow: var(--shadow);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
 }
 
 @media (hover: hover) {
     .app-card:hover {
         border-color: var(--card-hover-border);
         box-shadow: var(--shadow-hover);
+        transform: translateY(-3px);
+    }
+}
+
+.app-card-soon {
+    border-style: dashed;
+    justify-content: center;
+
+    .app-card-text {
+        margin-bottom: 0;
+    }
+}
+
+.app-card-soon-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    background: rgba(var(--primary-color-rgb), 0.08);
+    border: 1px dashed var(--card-border);
+
+    i {
+        font-size: 1.25rem;
     }
 }
 
