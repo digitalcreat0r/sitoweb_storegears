@@ -15,7 +15,10 @@
             <div class="app-card-actions">
                 {% assign listing = app.listing_url | strip %}
                 {% if listing.size > 0 %}
-                <a class="btn-main" href="{{ listing }}" target="_blank" rel="noopener noreferrer">{{ t.app_install }}</a>
+                <a class="app-store-badge" href="{{ listing }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.app_install }}">
+                    <img class="app-store-badge-for-dark" src="{{ '/assets/images/badge-shopify-app-store-light.svg' | relative_url }}" alt="" width="166" height="44">
+                    <img class="app-store-badge-for-light" src="{{ '/assets/images/badge-shopify-app-store-dark.svg' | relative_url }}" alt="" width="166" height="44">
+                </a>
                 {% endif %}
                 <div class="app-card-links">
                     <a class="app-card-policy" href="{{ policy_path | relative_url }}">{{ t.privacy_policy }}</a>

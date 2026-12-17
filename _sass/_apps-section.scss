@@ -109,11 +109,40 @@
     gap: 4px;
     width: 100%;
     margin-top: auto;
+}
 
-    .btn-main {
-        min-height: 44px;
-        width: 100%;
-        max-width: 280px;
+.app-store-badge {
+    display: inline-flex;
+    line-height: 0;
+    margin: 4px 0 10px;
+    border-radius: 4px;
+
+    &:focus-visible {
+        outline: 2px solid var(--link-color);
+        outline-offset: 4px;
+    }
+
+    img {
+        width: auto;
+        height: 52px;
+    }
+
+    .app-store-badge-for-dark {
+        display: block;
+    }
+
+    .app-store-badge-for-light {
+        display: none;
+    }
+}
+
+body.light-mode .app-store-badge {
+    .app-store-badge-for-dark {
+        display: none;
+    }
+
+    .app-store-badge-for-light {
+        display: block;
     }
 }
 
@@ -184,7 +213,7 @@
         border-radius: var(--radius);
     }
 
-    .app-card-actions .btn-main {
-        max-width: none;
+    .app-store-badge img {
+        height: 44px;
     }
 }
